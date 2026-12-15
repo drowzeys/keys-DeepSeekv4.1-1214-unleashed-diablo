@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+crc32c_stdin
+*.safetensors
+.venv/
