@@ -16,6 +16,7 @@ pip install torch safetensors
 |---|---|---|---|
 | **A — Native FP8** | [`deepseek-ai/DeepSeek-V4.1-Flash-1214`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | `wo_b_l10_35_1214.safetensors` | SGLang / vLLM |
 | **B — Mia dsgb10 4× GB10** | converted `rank{N}.dsw` from the same stock | same sidecar | Mia `dsgb10` (`WEIGHTS_SUBDIR=ds41f-1214-ablit`) |
+| **C — Mac TensorFold Metal** | same official FP8 1214 | same sidecar (index remap) | TensorFold 1.4.2+ `tensorfold-dsv41` |
 
 ---
 
@@ -54,6 +55,10 @@ Keep every flag from your stock 1214 SGLang / vLLM recipe. Change only the check
 
 ---
 
+## B — Mia dsgb10
+
+See **[DSGB10.md](./DSGB10.md)**. Copy stock rank files into a new `WEIGHTS_SUBDIR`, patch L10–35 `wo_b` (column slice + L1 tile + CRC32C), copy `rank{N}.manifest`, start with `WEIGHTS_SUBDIR=ds41f-1214-ablit`.
+
 ## C — Mac Studio TensorFold Metal
 
 One Apple Silicon Mac, ~512 GB unified memory. Runtime is **TensorFold 1.4.2+** `tensorfold-dsv41` (Ash Hart), not Mia’s `dsgb10`.
@@ -67,7 +72,3 @@ export BIN=$HOME/dsv41-tf/bin   # directory that contains tensorfold-dsv41
 ```
 
 API `http://127.0.0.1:8090/v1` model `deepseek-v4.1-flash-1214`. Full notes: **[mac/MAC.md](mac/MAC.md)**.
-
-## B — Mia dsgb10
-
-See **[DSGB10.md](./DSGB10.md)**. Copy stock rank files into a new `WEIGHTS_SUBDIR`, patch L10–35 `wo_b` (column slice + L1 tile + CRC32C), copy `rank{N}.manifest`, start with `WEIGHTS_SUBDIR=ds41f-1214-ablit`.
