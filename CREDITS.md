@@ -28,9 +28,13 @@ Copied from Mia’s [`CREDITS.md`](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Fl
 
 Community PRs listed in Mia’s CREDITS: `@ajclark`, `@grisetio`, `@SvangenStudios`, `@meanaverage`, `@piresbruno`, `@mfellner`, `@cawilliamson`, `@cryptobandit-builds`. Validation suite: Eduardo Florencio, Alexbob0, Mia's AI Lab.
 
+## Ash Hart / TensorFold (Mac)
+
+**Ash Hart** ([`ashhart/TensorFold`](https://github.com/ashhart/TensorFold), Apache-2.0) authored the native Metal DSV41 engine the Mac oneshot uses: `tensorfold-dsv41`, `TF_EXPERIMENTAL=deepseek`, packed Engram (`tf-dsv41-engram-pack`). Gated on TensorFold **1.4.2** on a 512 GB M5 Ultra. Homebrew tap `ashhart/tensorfold/tensorfold`.
+
 ## NVIDIA
 
-DGX Spark / GB10, CUDA 13, ConnectX-7.
+DGX Spark / GB10, CUDA 13, ConnectX-7. Apple Silicon Macs use Metal, not CUDA.
 
 ## Keys layer (this repo)
 
